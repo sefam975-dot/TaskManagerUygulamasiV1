@@ -8,7 +8,9 @@ import lombok.Setter;
 import java.time.OffsetDateTime;
 
 @Entity
-@Table(name = "task_state_history")
+@Table(name = "task_state_history", indexes = {
+        @Index(name = "idx_task_state_history_assignment_id", columnList = "task_assignment_id")
+})
 @Getter
 @Setter
 @NoArgsConstructor
@@ -42,4 +44,9 @@ public class TaskStateHistoryEntity {
 
     @Column(name = "changed_at")
     private OffsetDateTime changedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        this.changedAt = OffsetDateTime.now();
+    }
 }

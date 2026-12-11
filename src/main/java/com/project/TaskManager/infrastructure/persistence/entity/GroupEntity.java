@@ -40,7 +40,7 @@ public class GroupEntity {
     @Column(name="created_by" , nullable=false, unique=true, optional=false)
     private UserEntity user; */
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "createdBy", referencedColumnName = "user_id", nullable = false)
+    @JoinColumn(name = "created_by", referencedColumnName = "user_id", nullable = false)
     private UserEntity user;  // Foreign Key kim tarafından oluşturuldu
 
     @CreationTimestamp
@@ -53,4 +53,9 @@ public class GroupEntity {
 
     @OneToMany(mappedBy = "group", fetch = FetchType.LAZY)
     private List<TaskAssignmentEntity> taskAssignments = new ArrayList<>();
+
+
+
+    @OneToMany(mappedBy = "group", fetch = FetchType.LAZY)
+    private List<UserGroupEntity> userGroups = new ArrayList<>();
 }

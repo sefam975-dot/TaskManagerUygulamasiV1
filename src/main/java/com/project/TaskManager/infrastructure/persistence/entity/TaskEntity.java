@@ -13,7 +13,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "tasks")
+@Table(name = "tasks", indexes = {
+        @Index(name = "idx_tasks_created_by", columnList = "created_by"),
+        @Index(name = "idx_tasks_high_priority", columnList = "priority")
+})
 @Getter
 @Setter
 @NoArgsConstructor
@@ -45,7 +48,7 @@ public class TaskEntity {
     //  !!!! BURAYA DİKKAT
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(
-            name = "created_by",           // Sizin tablonuzda oluşacak kolon adı
+            name = "created_by",           //  tabloda oluşacak kolon adı
             referencedColumnName = "user_id", // UserEntity tablosundaki hedef kolon adı
             nullable = false               // Boş geçilemez
     )
@@ -70,6 +73,19 @@ public class TaskEntity {
 
     @OneToMany(mappedBy = "task", fetch = FetchType.LAZY)
     private List<TaskAssignmentEntity> taskAssignments = new ArrayList<>();
+
+
+
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = OffsetDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.updatedAt = OffsetDateTime.now();
+    }
+
 }
 /*import jakarta.persistence.*;
         import lombok.Getter;
